@@ -590,7 +590,18 @@
           lines.push(`- 데이터 없음`);
         } else {
           r.items.slice(0, 10).forEach(([k, v], i) => {
-            lines.push(`${i + 1}. ${k} (${v}회)`);
+            let displayKey = k;
+
+            // 1. 멘션(@...)이면 알림이 가지 않도록 백틱으로 감싸기
+            if (displayKey.startsWith('@')) {
+              displayKey = `\`${displayKey}\``;
+            }
+            // 2. 커스텀 에모지(:...@.:)이면 뒤의 @. 제거하기
+            else if (displayKey.startsWith(':') && displayKey.endsWith(':')) {
+              displayKey = displayKey.replace('@.:', ':');
+            }
+
+            lines.push(`${i + 1}. ${displayKey} (${v}회)`);
           });
         }
         lines.push('');
